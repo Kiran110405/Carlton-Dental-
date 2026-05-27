@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carshalton Park Dental Practice | Homepage Redesign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f6f83;
+            --primary-dark: #084c5c;
+            --accent: #6ec6ca;
+            --soft-blue: #eef9fb;
+            --cream: #fbfaf7;
+            --text-dark: #17313b;
+            --text-light: #5f737a;
+            --white: #ffffff;
+            --shadow: 0 18px 45px rgba(11, 80, 96, 0.12);
+            --radius: 24px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .navbar {
+            min-height: 86px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 10px 25px rgba(15, 111, 131, 0.25);
+        }
+
+        .logo span {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .phone-link {
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: 0.25s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 12px 28px rgba(15, 111, 131, 0.24);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-dark);
+            border: 1px solid rgba(15, 111, 131, 0.18);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* HERO */
+        .hero {
+            padding: 90px 0 70px;
+            background:
+                radial-gradient(circle at top left, rgba(110, 198, 202, 0.26), transparent 36%),
+                linear-gradient(135deg, #f7ffff 0%, #fbfaf7 100%);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--soft-blue);
+            color: var(--primary-dark);
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            line-height: 1.03;
+            letter-spacing: -0.05em;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 620px;
+            margin-bottom: 34px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 34px;
+        }
+
+        .hero-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .hero-points span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tick {
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .hero-image-wrap {
+            position: relative;
+        }
+
+        .hero-image {
+            border-radius: 36px;
+            min-height: 560px;
+            background:
+                linear-gradient(rgba(15, 111, 131, 0.08), rgba(15, 111, 131, 0.08)),
+                url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            box-shadow: var(--shadow);
+        }
+
+        .floating-card {
+            position: absolute;
+            left: -32px;
+            bottom: 38px;
+            background: var(--white);
+            padding: 22px;
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+            max-width: 260px;
+        }
+
+        .floating-card strong {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .floating-card p {
+            margin: 4px 0 0;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* STATS */
+        .stats {
+            margin-top: -35px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .stats-grid {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            overflow: hidden;
+        }
+
+        .stat-card {
+            padding: 34px 24px;
+            border-right: 1px solid #edf3f4;
+            text-align: center;
+        }
+
+        .stat-card:last-child {
+            border-right: none;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .stat-card p {
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 54px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 16px;
+        }
+
+        .section-heading p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .info-card,
+        .treatment-card,
+        .team-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 12px 32px rgba(11, 80, 96, 0.08);
+            transition: 0.25s ease;
+        }
+
+        .info-card:hover,
+        .treatment-card:hover,
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            background: var(--soft-blue);
+            color: var(--primary);
+            font-size: 1.7rem;
+            margin-bottom: 22px;
+        }
+
+        .info-card h3,
+        .treatment-card h3,
+        .team-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.18rem;
+        }
+
+        .info-card p,
+        .treatment-card p,
+        .team-card p {
+            color: var(--text-light);
+            font-size: 0.96rem;
+        }
+
+        /* TREATMENTS */
+        .treatments {
+            background: var(--soft-blue);
+        }
+
+        .treatment-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .treatment-img {
+            height: 210px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .treatment-content {
+            padding: 26px;
+        }
+
+        .text-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* SPLIT */
+        .split {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .split-image {
+            min-height: 520px;
+            border-radius: 34px;
+            background:
+                linear-gradient(rgba(8, 76, 92, 0.08), rgba(8, 76, 92, 0.08)),
+                url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            box-shadow: var(--shadow);
+        }
+
+        .split-content h2 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 20px;
+        }
+
+        .split-content p {
+            color: var(--text-light);
+            margin-bottom: 28px;
+            font-size: 1.05rem;
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 34px;
+        }
+
+        .feature-list div {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 16px 18px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            box-shadow: 0 8px 24px rgba(11, 80, 96, 0.06);
+            font-weight: 700;
+        }
+
+        /* TEAM */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        .team-img {
+            height: 250px;
+            border-radius: 20px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 22px;
+        }
+
+        .role {
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .testimonials .section-heading p,
+        .testimonials .section-heading h2 {
+            color: var(--white);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius);
+            padding: 30px;
+        }
+
+        .stars {
+            color: #ffd66b;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card p {
+            color: rgba(255, 255, 255, 0.86);
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card strong {
+            color: var(--white);
+        }
+
+        /* CONTACT */
+        .contact-box {
+            background: var(--white);
+            border-radius: 34px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .contact-info {
+            padding: 46px;
+        }
+
+        .contact-info h2 {
+            font-size: 2.4rem;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+
+        .contact-info p {
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .contact-detail {
+            margin-bottom: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .map-placeholder {
+            min-height: 420px;
+            background:
+                linear-gradient(rgba(15, 111, 131, 0.2), rgba(15, 111, 131, 0.2)),
+                url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer {
+            background: #062f39;
+            color: rgba(255, 255, 255, 0.78);
+            padding: 34px 0;
+            text-align: center;
+            font-size: 0.92rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 980px) {
+
+            nav ul,
+            .phone-link {
+                display: none;
+            }
+
+            .hero-grid,
+            .split,
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                min-height: 420px;
+            }
+
+            .floating-card {
+                left: 20px;
+            }
+
+            .stats-grid,
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .navbar {
+                min-height: 76px;
+            }
+
+            .logo strong {
+                font-size: 0.9rem;
+            }
+
+            .logo span {
+                display: none;
+            }
+
+            .nav-actions .btn {
+                padding: 11px 16px;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .hero-image {
+                min-height: 330px;
+            }
+
+            .floating-card {
+                position: static;
+                margin-top: 18px;
+                max-width: 100%;
+            }
+
+            .stats-grid,
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                border-right: none;
+                border-bottom: 1px solid #edf3f4;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .contact-info {
+                padding: 32px;
+            }
+        }
+
+
+        /* INTERACTIVE JAVASCRIPT FEATURES */
+        .mobile-menu-btn {
+            display: none;
+            background: var(--soft-blue);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            display: grid;
+            place-items: center;
+        }
+
+        .active-nav {
+            color: var(--primary);
+        }
+
+        .business-section {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 40px;
+        }
+
+        .businessInfoOne,
+        .businessInfoTwo {
+            flex: 1;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(11, 80, 96, 0.08);
+            transition: all 0.3s ease;
+            border-top: 5px solid #0f6f83;
+        }
+
+        .businessInfoOne:hover,
+        .businessInfoTwo:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(11, 80, 96, 0.15);
+        }
+
+        .businessInfoOne h1,
+        .businessInfoTwo h1 {
+            font-size: 2rem;
+            color: #17313b;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .businessInfoOne p,
+        .businessInfoTwo p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #5f737a;
+        }
+
+        /* Mobile Layout */
+        @media (max-width: 900px) {
+            .business-section {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 980px) {
+            .mobile-menu-btn {
+                display: grid;
+                place-items: center;
+            }
+
+            nav {
+                position: absolute;
+                top: 86px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 18px 35px rgba(0, 0, 0, 0.08);
+                display: none;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav ul {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px 8%;
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <div class="logo-icon">🦷</div>
+                <strong>Carshalton Park Dental<span>Family & Cosmetic Dentistry</span></strong>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#treatments">Treatments</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="tel:02086474993" class="phone-link">020 8647 4993</a>
+                <a href="#contact" class="btn btn-primary">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero fade-up">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="eyebrow">Modern dentistry in Carshalton</div>
+                    <h1>Exceptional dental care for the <span>whole family.</span></h1>
+                    <p>
+                        A welcoming dental practice providing general, cosmetic and advanced dental care in a calm,
+                        professional environment.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">Book an Appointment</a>
+                        <a href="#treatments" class="btn btn-secondary">View Treatments</a>
+                    </div>
+
+                    <div class="hero-points">
+                        <span><b class="tick">✓</b> Family-friendly care</span>
+                        <span><b class="tick">✓</b> Modern technology</span>
+                        <span><b class="tick">✓</b> Cosmetic treatments</span>
+                    </div>
+                </div>
+
+                <div class="hero-image-wrap">
+                    <div class="hero-image"></div>
+                    <div class="floating-card">
+                        <strong>4.8★</strong>
+                        <p>Trusted by patients across Carshalton and the surrounding area.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="stats fade-up">
+            <div class="container stats-grid">
+                <div class="stat-card">
+                    <h3>150+</h3>
+                    <p>Patient Reviews</p>
+                </div>
+                <div class="stat-card">
+                    <h3>4.8★</h3>
+                    <p>Google Rating</p>
+                </div>
+                <div class="stat-card">
+                    <h3>5</h3>
+                    <p>Days Open Weekly</p>
+                </div>
+                <div class="stat-card">
+                    <h3>26</h3>
+                    <p>Ruskin Road Location</p>
+                </div>
+            </div>
+        </div>
+        <div class="business-section">
+            <div class="businessInfoOne">
+                <h1>Latest treatment solutions</h1>
+                <p>We are excited to offer same-day porcelain crowns, veneers and bridges using Cerec CAD/CAM
+                    technology.
+                    Our dentists like to keep up-to-date with new techniques and treatments and regularly go on courses
+                    to
+                    further their knowledge and skills. We offer clear brace solutions, including Invisalign, to help
+                    straighten teeth and improve the appearance of your smile.
+
+                    Our patient record system is fully computerised, and all surgeries are fully equipped with digital
+                    x-ray
+                    systems, intra-oral cameras and air conditioning.</p>
+            </div>
+            <div class="businessInfoTwo">
+                <h1>Family run Practice</h1>
+                <p>Carshalton Park Dental is a long-established, family run practice, providing all aspects of general
+                    dentistry for patients. Using the most modern and up-to-date technology means we can offer our
+                    patients the highest standard of dental care. Our focus is on “prevention rather than cure”, to
+                    maintain healthy teeth for life, and we are proud to offer the services of our dental hygienist to
+                    help educate patients on the best oral hygiene methods. </p>
+            </div>
+        </div>
+        <!-- <section class="why-us fade-up">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Designed around comfort, clarity and confidence.</h2>
+                    <p>
+                        The homepage introduces the practice with a cleaner structure, stronger visual hierarchy and
+                        easier routes to key information.
+                    </p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <div class="icon">✨</div>
+                        <h3>Modern Design</h3>
+                        <p>A clean, polished layout that reflects a professional and up-to-date dental practice.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">👨‍👩‍👧</div>
+                        <h3>Family Friendly</h3>
+                        <p>Warm messaging and soft visuals help the website feel approachable for all patients.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">🦷</div>
+                        <h3>Clear Treatments</h3>
+                        <p>Treatment cards make it easier for users to quickly find the service they need.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">📱</div>
+                        <h3>Mobile First</h3>
+                        <p>Responsive spacing, readable text and large buttons improve usability on smaller screens.</p>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <section class="treatments fade-up" id="treatments">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Popular treatments</h2>
+                    <p>
+                        Treatment options are presented using modern cards, making the homepage easier to scan and more
+                        visually engaging.
+                    </p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="treatment-card">
+                        <div class="treatment-img"
+                            style="background-image:url('https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=700&q=80')">
+                        </div>
+                        <div class="treatment-content">
+                            <h3>Invisalign</h3>
+                            <p>Discreet clear aligners designed to straighten your smile comfortably.</p>
+                            <a href="#" class="text-link">Learn more →</a>
+                        </div>
+                    </div>
+
+                    <div class="treatment-card">
+                        <div class="treatment-img"
+                            style="background-image:url('https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=700&q=80')">
+                        </div>
+                        <div class="treatment-content">
+                            <h3>Dental Implants</h3>
+                            <p>Long-term replacement options for missing teeth with natural-looking results.</p>
+                            <a href="#" class="text-link">Learn more →</a>
+                        </div>
+                    </div>
+
+                    <div class="treatment-card">
+                        <div class="treatment-img"
+                            style="background-image:url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80')">
+                        </div>
+                        <div class="treatment-content">
+                            <h3>General Dentistry</h3>
+                            <p>Routine dental care focused on prevention, comfort and long-term oral health.</p>
+                            <a href="#" class="text-link">Learn more →</a>
+                        </div>
+                    </div>
+
+                    <div class="treatment-card">
+                        <div class="treatment-img"
+                            style="background-image:url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80')">
+                        </div>
+                        <div class="treatment-content">
+                            <h3>Facial Aesthetics</h3>
+                            <p>Professional aesthetic treatments delivered in a safe clinical environment.</p>
+                            <a href="#" class="text-link">Learn more →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="practice-section fade-up">
+            <div class="container split">
+                <div class="split-image"></div>
+                <div class="split-content">
+                    <h2>A calmer, more premium online experience.</h2>
+                    <p>
+                        This redesign replaces dense information blocks with clearer sections, modern imagery and
+                        stronger spacing. The aim is to make the homepage feel more welcoming, more professional and
+                        easier to use.
+                    </p>
+
+                    <div class="feature-list">
+                        <div><span class="tick">✓</span> Stronger first impression</div>
+                        <div><span class="tick">✓</span> Cleaner layout and spacing</div>
+                        <div><span class="tick">✓</span> More consistent visual styling</div>
+                        <div><span class="tick">✓</span> Clearer booking and contact buttons</div>
+                    </div>
+
+                    <a href="#contact" class="btn btn-primary">Contact the Practice</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="team fade-up" id="team">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Meet the team</h2>
+                    <p>
+                        A dedicated team section helps make the practice feel more personal and trustworthy before
+                        patients visit.
+                    </p>
+                </div>
+
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-img"
+                            style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80')">
+                        </div>
+                        <h3>Dr Example Name</h3>
+                        <span class="role">Principal Dentist</span>
+                        <p>Focused on delivering high-quality dental care in a calm and supportive environment.</p>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-img"
+                            style="background-image:url('https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80')">
+                        </div>
+                        <h3>Dr Example Name</h3>
+                        <span class="role">Cosmetic Dentist</span>
+                        <p>Helping patients improve their confidence through modern cosmetic dental treatments.</p>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-img"
+                            style="background-image:url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80')">
+                        </div>
+                        <h3>Example Name</h3>
+                        <span class="role">Dental Hygienist</span>
+                        <p>Supporting long-term oral health through gentle hygiene care and prevention advice.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials fade-up" id="reviews">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Patient feedback</h2>
+                    <p>Testimonials are styled as modern review cards to create stronger visual trust.</p>
+                </div>
+
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>“A professional and friendly practice. The team made the whole appointment feel calm and
+                            reassuring.”</p>
+                        <strong>Patient Review</strong>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>“Excellent service from start to finish. Clear advice, welcoming staff and a very comfortable
+                            experience.”</p>
+                        <strong>Patient Review</strong>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>“The practice feels caring, organised and professional. I would happily recommend them to
+                            others.”</p>
+                        <strong>Patient Review</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact fade-up" id="contact">
+            <div class="container contact-box">
+                <div class="contact-info">
+                    <h2>Book your next visit</h2>
+                    <p>
+                        A clear contact area gives users everything they need at the end of the homepage, without having
+                        to search through the site.
+                    </p>
+
+                    <div class="contact-detail">📞 020 8647 4993</div>
+                    <div class="contact-detail">📍 26 Ruskin Road, Carshalton, SM5 3DE</div>
+                    <div class="contact-detail">🕘 Monday – Friday, 8:30am – 5:30pm</div>
+
+                    <a href="#" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="map-placeholder">
+                    Map / Practice Location
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Carshalton Park Dental Practice. Homepage redesign concept created for presentation purposes.</p>
+        </div>
+    </footer>
+
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        const backToTop = document.getElementById('backToTop');
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const navLinks = document.querySelectorAll('nav a');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('open');
+            mobileMenuBtn.textContent = mainNav.classList.contains('open') ? '×' : '☰';
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('open');
+                mobileMenuBtn.textContent = '☰';
+            });
+        });
+
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.16 });
+
+        fadeElements.forEach(element => fadeObserver.observe(element));
+
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('show', window.scrollY > 500);
+
+            let currentSection = '';
+            document.querySelectorAll('section[id]').forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active-nav');
+                }
+            });
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>
